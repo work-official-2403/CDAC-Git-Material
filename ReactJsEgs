@@ -1,0 +1,592 @@
+Prepare a project :
+
+npx create-react-app my-react-app
+
+
+
+
+index.js
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+
+function Car(){
+  return (
+    <h1>Hello World</h1>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Car/>);
+
+
+
+
+
+Car.js
+
+function Car(){
+  return (
+    <h1>Hello World</h1>
+  );
+}
+
+export default Car
+
+
+
+
+
+index.js
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import Car from './Car';
+
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Car/>);
+
+
+
+
+Bike.js
+
+function Bike(){
+    return (
+        <div>
+            <h1>This is a bike</h1>
+        </div>
+    );
+}
+
+export default Bike;
+
+
+
+
+
+
+Car.js
+
+function Car(){
+  return (
+    <h1>This is a Car</h1>
+  );
+}
+
+export default Car
+
+
+
+Vehicle.js
+
+
+import Car from "./Car";
+import Bike from "./Bike";
+
+function Vehicle(){
+    return (
+        <div>
+            <h1>I own the following Vehicles:</h1>
+            <ul>
+                <li><Car/></li>
+                <li><Bike/></li>
+            </ul>
+        </div>
+    );
+}
+
+export default Vehicle;
+
+
+index.js:
+
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import Vehicle from './Vehicle';
+
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Vehicle/>);
+
+
+
+
+
+
+Car.js:
+
+function Car(){
+    var no=5;
+  return (
+    <h1>I have {no} Cars</h1>
+  );
+}
+
+export default Car
+
+
+
+Car.js:
+
+function Car(){
+  var no=5;
+  return (
+    <h1>I have {no} Cars <br/>Planning to add {add(3,4)} Cars</h1>
+  );
+}
+
+function add(x,y){
+    return x+y;
+}
+
+export default Car
+
+
+
+Car.js:
+
+function Car(){
+  var no=5;
+  return (
+    <h1>I have {no} Cars <br/>Planning to add {add(3,4)} Cars</h1>
+  );
+}
+
+function add(x,y){
+    var a=prompt("Enter x");
+    var b=prompt("Enter y");
+    x=parseInt(a);
+    y=parseInt(b);
+    return x+y;
+}
+
+export default Car
+
+
+
+
+Car.js:
+
+var myStyle = {  
+  fontSize: 40,  
+  fontFamily: 'Courier',  
+  color: '#79d179'  
+}  
+
+function Car(){
+  var no=5;
+  return (
+    <h1>
+        I have {no} Cars 
+        <div style={myStyle}>
+            Planning to add {add(3,4)} Cars
+        </div>
+    </h1>
+  );
+}
+
+
+function add(x,y){
+    var a=prompt("Enter x");
+    var b=prompt("Enter y");
+    x=parseInt(a);
+    y=parseInt(b);
+    return x+y;
+}
+
+export default Car
+
+
+
+
+
+Bike.js:
+
+import React from "react";
+
+class Bike extends React.Component
+{
+render(){
+    return (
+        <div>
+            <h1>This is a bike</h1>
+        </div>
+    );
+}
+}
+
+export default Bike;
+
+
+
+
+Props:
+
+Car.js
+
+function Car(props){
+  return (
+    <h1>I have my Car make as {props.make} .</h1>
+  );
+}
+
+export default Car;
+
+
+
+
+index.js:
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import Car from './Car';
+
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Car make="Maruti"/>);
+
+
+
+
+
+
+useState:
+
+index.js:
+
+
+import React, { useState } from "react";
+import ReactDOM from "react-dom/client";
+function Car() {
+  const [color, setColor] = useState("red");
+  return (
+    <>
+      <h1>My Car color is {color}!</h1>
+      <button type="button" onClick={() => setColor("blue")}>Blue</button>
+      <button type="button" onClick={() => setColor("red")}>Red</button>
+      <button type="button" onClick={() => setColor("pink")}>Pink</button>
+      <button type="button" onClick={() => setColor("green")}>Green</button>
+    </>
+  );
+}
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Car />);
+
+
+
+
+
+index.js:
+
+import React, { useState } from "react";
+import ReactDOM from "react-dom/client";
+function Car() {
+  const [x, setX] = useState(0);
+  return (
+    <>
+      <h1>My button is clicked {x} times!</h1>
+      <button type="button" onClick={() => setX(x+1)}>{x}</button>
+       </>
+  );
+}
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Car />);
+
+
+
+
+useEffect:
+
+
+Car.js
+
+// useEffect is defined here
+import { useState, useEffect } from "react";
+
+function Car() {
+	const [count, setCount] = useState(0);
+	useEffect(() => {
+		document.title = `You clicked ${count} times`;
+	}, [count]);
+
+	return (
+		<div>
+			<button onClick={() => setCount((prevCount) => prevCount + 1)}>
+				Click {count} times{" "}
+			</button>
+		</div>
+	);
+}
+export default Car;
+
+
+
+
+
+index.js:
+
+import React, { useState } from "react";
+import ReactDOM from "react-dom/client";
+import Car from './Car';
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Car />);
+
+
+
+
+
+index.js:
+
+//run forever:
+
+import { useState, useEffect } from "react";
+import ReactDOM from "react-dom/client";
+function Timer() {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    setTimeout(() => {
+      setCount((count) => count + 1);
+    }, 1000);
+  });
+  return <h1>I've rendered {count} times!</h1>;
+}
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Timer />);
+
+
+
+
+
+Run Once:
+
+import { useState, useEffect } from "react";
+import ReactDOM from "react-dom/client";
+function Timer() {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    setTimeout(() => {
+      setCount((count) => count + 1);
+    }, 1000);
+  },[]);
+  return <h1>I've rendered {count} times!</h1>;
+}
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Timer />);
+
+
+
+Clean up Process:
+
+index.js:
+
+import { useState, useEffect } from "react";
+import ReactDOM from "react-dom/client";
+function Timer() {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    let timer = setTimeout(() => {
+        setCount((count) => count + 1);
+    }, 1000);
+    return () => clearTimeout(timer)
+  }, []);
+  return <h1>I've rendered {count} times!</h1>;
+}
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Timer />);
+
+
+
+
+
+
+
+
+Controlled Forms:
+
+index.js:
+
+
+import React, { useState, useEffect } from "react";
+import ReactDOM from "react-dom/client";
+
+
+function App() {
+  const [name, setName] = useState('');
+
+  const handleChange = (e) => {
+    setName(e.target.value);  // Updates state when input changes
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();  // Prevents page refresh
+    alert(`Submitted Name: ${name}`);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <label>Enter Name: </label>
+      <input 
+        type="text"
+        value={name}          // Controlled by state
+        onChange={handleChange} // Updates state
+      />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+
+
+
+
+
+Uncontrolled Form:
+
+
+index.js:
+
+import React, { useRef } from "react";
+import ReactDOM from "react-dom/client";
+
+function App() {
+  const nameRef = useRef(null);
+
+  const handleSubmit = (e) => {
+    e.preventDefault(); // Prevents page refresh
+    alert(`Submitted Name: ${nameRef.current.value}`);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <label>Enter Name: </label>
+      <input 
+        type="text" 
+        ref={nameRef} // Direct access to the DOM input element
+      />
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+
+
+
+
+
+
+
+Fetch:
+
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { useEffect, useState } from 'react';
+
+function Users() {
+    const [users, setUsers] =
+        useState([]);
+    useEffect(() => {
+        fetch(
+            'https://jsonplaceholder.typicode.com/users'
+        )
+        .then(response => response.json())
+        .then(data => setUsers(data));
+    }, []);
+    return (
+        <div>
+            <h1>User List</h1>
+            {
+                users.map(user => (
+                    <p key={user.id}>
+                        {user.name}
+                    </p>
+                ))
+            }
+        </div>
+    );
+}
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Users />);
+
+
+
+
+Axios:
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+
+function App() {
+    const [users, setUsers] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        axios.get(
+            'https://jsonplaceholder.typicode.com/users'
+        )
+        .then(response => {
+            setUsers(response.data);
+            setLoading(false);
+        })
+        .catch(error => {
+            setError(
+                "Error fetching data"
+            );
+            setLoading(false);
+        });
+    }, []);
+
+    if(loading) {
+        return <h2>Loading...</h2>;
+    }
+    if(error) {
+        return <h2>{error}</h2>;
+    }
+    return (
+        <div style={{padding: "20px"}}>
+            <h1>User List using axios</h1>
+            {
+                users.map(user => (
+                    <div
+                        key={user.id}
+                        style={{
+                            border: "1px solid black",
+                            margin: "10px",
+                            padding: "10px"
+                        }}
+                    >
+                        <h3>{user.name}</h3>
+                        <p>{user.email}</p>
+                    </div>
+                ))
+            }
+        </div>
+    );
+}
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+
+
+

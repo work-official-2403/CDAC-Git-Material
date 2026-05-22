@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+    <head> 
+        <script>
+            //name=prompt("Enter your name:")
+            //alert("Hello " + name + " !!")
+        </script>
+    </head>
+
+    <body>
+        Enter x: <input type="text" id="x" value="0">
+        <br>
+        Enter y: <input type="text" id="y">
+        <br>
+        <button onclick="sumation();">Sum</button>
+        <br>
+        Sum:
+        <div id="res"></div>
+        <script>
+            function sumation(){
+                a=document.getElementById("x").value;
+                b=document.getElementById("y").value;
+                n1=parseInt(a);
+                n2=parseInt(b)
+                n3=n1+n2;
+                document.getElementById("res").innerHTML = n3;
+
+            }
+        </script>
+    </body>
+
+</html>
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+    <head> 
+        
+    </head>
+
+    <body>
+        <script>
+            // alert (x);  //hoisting
+            // var x =10;
+            // alert(x);
+            // var x = 20; //redeclare
+            // alert(x);
+            // x = 30; //reassignment
+            // alert(x);
+            // if(true){
+            //     var y=50; //outside the block
+            // }
+            // alert(y);
+
+            // // alert (x);  //hoisting not in let
+            // let x =10;
+            // alert(x);
+            // // let x = 20; //redeclare not in let
+            // // alert(x);
+            // x = 30; //reassignment
+            // alert(x);
+            // // if(true){
+            // //     let y=50; //outside the block not in let
+            // // }
+            // // alert(y);
+
+
+
+            // alert (x);  //hoisting not in const
+            const x =10;
+            alert(x);
+            // const x = 20; //redeclare not in const
+            // alert(x);
+            // x = 30; //reassignment not in const
+            // alert(x);
+            // if(true){
+            //     const y=50; //outside the block not in const
+            // }
+            // alert(y);
+        </script>
+    </body>
+
+</html>
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+    <head> 
+        <script>
+            // x=confirm("open this page")
+            // alert(x)
+        </script>
+    </head>
+
+    <body>
+        <form action="First.html">
+        Enter Name:<input type="text">
+        <br>
+        <input type="submit" onclick="return confirm('Are you an employee');" value="Employee">
+        </form>
+    </body>
+
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html>
+    <body>
+        <script>
+            s="";
+            a=[10,20,30,40,50,60];
+            for(x of a)
+                s += " " + x +", ";
+            document.write(s)
+            s="<hr/>"
+            for(x in a)
+                s += " " + x +", ";
+            document.write(s)
+
+        </script>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+    <head> 
+        <script>
+            function inputbox(){
+                prompt("Enter name:")
+            }
+            // x="5"
+            // y=5
+            // alert(x===y)
+            // x=confirm("open this page")
+            // alert(x)
+        </script>
+    </head>
+
+    <body>
+        <!-- <form action="First.html">
+        Enter Name:<input type="text">
+        <br>
+        <input type="submit" onclick="return confirm('Are you an employee');" value="Employee">
+        </form> -->
+        
+        <!-- <script>
+            function add(x,y){
+                return x+y;
+            }
+            document.write("function:"+add+"<hr>"+add(3,5))
+        </script> -->
+        <script src="F12.js"></script>
+        <h3 onclick="msgbox()">Msgbox</h3>
+        <h2 onclick="inputbox()">Prompt display</h2>
+        <h1 onclick="alert('H1 clicked')">Hello World</h1>
+    </body>
+
+</html>
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+    <body>
+        
+        <button onclick="fn1();">add</button>
+        <button onclick="fn2()">sub</button>
+        <div id="res"></div>
+        <script>
+           function add(x,y){
+            return x+y;
+           }
+           function sub(x,y){
+            return x-y;
+           }
+           function Op(x,y,fn){
+            return fn(x,y);
+           }
+           function fn1()
+            {
+                document.getElementById("res").innerHTML=Op(3,4,add);
+            }
+            function fn2()
+            {
+                document.getElementById("res").innerHTML=Op(3,4,sub);
+            }
+
+
+        </script>
+    </body>
+</html>
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+    <body>
+        <script>
+            setTimeout(fn,5000);
+            function fn(){
+                alert("I am executed post 5 sec");
+                document.write("<h1>I am written post 5 sec</h1>")
+            }
+        </script>
+        
+    </body>
+</html>
+
+
+
+
+
+<!DOCTYPE html><html>
+<body>
+	<h1>JavaScript Functions</h1>
+	<h2>setInterval() with a Callback</h2>
+	<p>Using setInterval() to display the time every second (1000 milliseconds).</p>
+	<h1 id="demo"></h1>
+	<script>
+		setInterval(myFunction, 1000);
+		function myFunction() {
+			let d = new Date();
+			document.getElementById("demo").innerHTML=
+			  d.getHours() + ":" + d.getMinutes() + ":" + d.getSeconds();
+		}
+	</script>
+</body></html>
+
+
+
+
+
+
+
+
+<!DOCTYPE html><html>
+<body>
+	<h2>JavaScript Promise</h2>
+	<p id="demo"></p>
+	<script>
+		function myDisplayer(some) {
+			document.getElementById("demo").innerHTML = some;
+		}
+		let myPromise = new Promise(function(myResolve, myReject) {
+  			let x = 0;
+			// x = 5;
+			if (x == 0) {
+				myResolve("OK as x=0");
+			} else {
+				myReject("Error as x=5");
+			}
+		});
+		myPromise.then(
+			function(value) {myDisplayer(value);},
+			function(error) {myDisplayer(error);}
+		);
+	</script>
+</body></html>
+
+
+
+
+
+
+
+
+<!DOCTYPE html><html><body>
+	<h2>JavaScript async / await</h2>
+	<p>Wait 3 seconds (3000 milliseconds) for this page to change.</p>
+	<h1 id="demo"></h1>
+	<script>
+		async function myDisplay() {
+			let myPromise = new Promise(function(resolve) {
+				setTimeout(function() {resolve("JS is Great !!")}, 3000);
+			});
+			document.getElementById("demo").innerHTML = await myPromise;
+		}
+		myDisplay();
+	</script>
+</body></html>
+
+
+
+
+
+
+
+
+<html><body><script>
+
+ // Creates a new Map object
+   var map = new Map([[1 , 10], [2 , 20]]);  //or new Map();
+// Adds new elements 
+   map.set('first', 'a');                                
+
+// Checks whether an element having a key of "2" exists in the map.
+   document.write(map.has(2) + "<br>");
+// Retrieves the element having key of "first". Prints "a"
+   document.write(map.get('first') + "<br>");
+// Retrieves the element having key of "empty". Prints "undefined"
+   document.write(map.get('empty') + "<br>");
+//prints the map entire list
+let text = "";
+map.forEach (function(value, key) {
+  text += key + ' = ' + value + "|&nbsp;&nbsp;"; })
+// for (const x of map.entries()) text += x;
+document.write(text + "<br>");
+document.write(map.size + "<br>");  //3
+map.clear();  // deletes all the value 
+document.write(map.size);
+</script></body></html>
+
+
+
+
+
+
+
+
+
+<html><body><script>
+// Creates a new WeakMap object
+   var weakMap = new WeakMap();
+// Defines objects that will be used a key in the map
+   var obj4 = {d: 4};
+   var obj5 = {e: 5};
+// Adds new elements having an Object as its key and a String as its value
+   weakMap.set(obj4, 'fourth');
+   weakMap.set(obj5, 'fifth');
+// Adds a new element having a Function as its key and a Number as its value
+   weakMap.set(function(){}, 7);
+// Checks whether an element having as its key the value of objKey4 exists in the weak map.
+   document.write(weakMap.has(obj4) + "<br>");
+// Retrieve the value of element associated with the key having the value of objKey4. Prints "first"
+   document.write(weakMap.get(obj4) + "<br>");
+// Deletes the element having key of objKey4. Prints "true"
+   document.write(weakMap.delete(obj4) + "<br>");
+// Deletes all the elements of the weak map
+   weakMap.clear();
+</script></body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+

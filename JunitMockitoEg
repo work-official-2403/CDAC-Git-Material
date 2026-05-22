@@ -1,0 +1,414 @@
+By default, assertions are disabled. We need to run the code as given. The syntax for enabling assertion statement in Java source code is:
+java –ea Test
+Or
+java –enableassertions Test
+Disabling Assertions
+The syntax for disabling assertions in java are:
+java –da Test
+Or
+java –disableassertions Test
+Here, Test is the file name.
+
+
+
+
+
+package pkg1;
+
+public class Main1 {
+
+	public static void main(String[] args) /*throws Exception */ {
+		java.util.Scanner sc=new java.util.Scanner(System.in);
+		System.out.println("Enter the person's weight:");
+		int weight = sc.nextInt();
+//		if( weight <= 20)
+//			throw new Exception("Weight is less");
+//		assert weight>=20;
+		assert weight>=20 : "Weight is less than required!";
+		
+		System.out.println("Weight is "+weight);
+				
+		sc.close();
+
+	}
+
+}
+
+
+
+
+
+The Junit 5.x framework is annotation based, so let's see the annotations that can be used while writing the test cases.
+@Test annotation specifies that method is the test method.
+@Test(timeout=1000) annotation specifies that method will be failed if it takes longer than 1000 milliseconds (1 second).
+@BeforeClass annotation specifies that method will be invoked only once, before starting all the tests.
+@Before annotation specifies that method will be invoked before each test.
+@After annotation specifies that method will be invoked after each test.
+@AfterClass annotation specifies that method will be invoked only once, after finishing all the tests.
+
+
+
+
+
+The org.junit.Assert class provides methods to assert the program logic.
+Methods of Assert class
+void assertEquals(boolean expected,boolean actual): checks that two primitives/objects are equal. It is overloaded.
+void assertTrue(boolean condition): checks that a condition is true.
+void assertFalse(boolean condition): checks that a condition is false.
+void assertNull(Object obj): checks that object is null.
+void assertNotNull(Object obj): checks that object is not null.
+
+
+
+
+Create a Java project : JUnitPrj
+Add two packages:
+source 
+tests
+Add the class file:
+source/MainClass.java
+Add the JUnit Class file:
+tests/TestLogic.java
+Add it as JUnit 4 Unit Test Cases
+It will prompt to add the JUnit 5 library in the project. Add it.
+tests/TestCases.java
+Add the codes
+Run TestLogic as JUnit Tests
+Run TestCases as JUnit Tests
+Add Test Suite to the project
+Add both the Tests there
+ Run it to get all tests Results together
+Check the Result.
+ 
+
+
+
+package source;
+public class MainClass {
+	public static int findMax(int arr[]) {
+		int max = 0;
+		// int max=arr[0];
+		for (int i = 1; i < arr.length; i++) {
+			if (max < arr[i])
+				max = arr[i];
+		}
+		return max;
+	}
+	public static int cube(int n) {
+		return n * n * n;
+	}
+}
+
+
+
+
+
+
+
+package tests;
+import source.*;
+import static org.junit.Assert.*;
+import org.junit.Test;
+
+public class TestLogic {
+
+	@Test
+	public void test() {
+		assertEquals(4,MainClass.findMax(new int[]{1,3,4,2}));
+
+	}
+
+}
+
+
+
+
+
+
+package tests;
+
+import static org.junit.Assert.*;
+import org.junit.*;
+import source.*;
+
+public class TestCases {
+	@BeforeClass
+	public static void setUpBeforeClass() throws Exception {
+		System.out.println("before all tests");
+	}
+
+	@Before
+	public void setUp() throws Exception {
+		System.out.println("before each test");
+	}
+
+	@Test
+	public void testFindMax() {
+		System.out.println("test case1,2 find max");
+		assertEquals(4, MainClass.findMax(new int[] { 1, 3, 4, 2 }));
+		assertEquals(2, MainClass.findMax(new int[] { -12, -3, -4, 2 }));
+	}
+
+	@Test
+	public void testCube() {
+		System.out.println("test case cube");
+		assertEquals(27, MainClass.cube(3));
+	}
+
+	@After
+	public void tearDown() throws Exception {
+		System.out.println("after each test");
+	}
+
+	@AfterClass
+	public static void tearDownAfterClass() throws Exception {
+		System.out.println("after all tests");
+	}
+}
+
+
+
+
+Change logic of assertions test and check with the failure results as well.
+assertEquals(3,MainClass.findMax(new int[]{1,3,4,2}));
+Re-change to original values  
+
+
+
+
+
+We get the output as well:
+before class
+before
+test case find max
+after
+before
+test case cube
+after
+after class
+
+
+
+
+
+Add the Test Suite
+
+Right click the project->New->other-> JUnit Test Suite
+Next
+Add the package: tests
+Add the classes for test suite
+Finish
+The Suite is added
+
+
+We get individual tests and failures result.
+Expand selection to know more about individual tests.
+As well as a summary of all tests together.
+
+
+
+
+
+Mockito:
+
+Annotations:
+@Mock: Creates a mock implementation for the specified class.
+@Mock : This annotation tells Mockito to create a mock instance of the CalculatorService interface.
+@InjectMocks: Creates an instance of the class and injects the mocks that are marked with the @Mock annotation into it.
+@InjectMocks : This annotation tells Mockito to inject the mock instances.
+@Before: Annotates a method that is run before each test. In this case, it initializes the mocks.
+MockitoAnnotations.openMocks(this): This line initializes the mock objects and processes the @Mock and @InjectMocks annotations.
+Mocking and Stubbing:
+when(calculatorService.add(10, 20)).thenReturn(30): 
+Defines the behavior of the mock object. 
+When the add method is called with arguments 10 and 20, it returns 30.
+verify(calculatorService).add(10, 20): 
+Verifies that the add method was called with arguments 10 and 20.
+
+
+
+Purpose
+Method
+Create mock
+mock(MyClass.class)
+Stub return
+when().thenReturn()
+Stub void
+doNothing().when() / doThrow().when()
+Argument matchers
+anyInt(), anyString(), eq(val)
+Verify call
+verify(mock).method()
+Verify call count
+verify(mock, times(n)).method()
+No extra interactions
+verifyNoMoreInteractions(mock)
+Spy real object
+spy(realObject)
+Capture args
+ArgumentCaptor<T>
+
+
+
+
+
+
+
+Open Eclipse → File > New > Spring Starter Project
+Project name/ArtifactID : SBServiceMockitoPrj
+GroupID/package: com.sbMockitoprj
+
+Add the following dependencies:
+Spring Web
+
+
+
+
+
+package com.sbMockitoprj.model
+class User
+
+
+package com.sbMockitoprj.model;
+
+public class User {
+private int id;
+private String name;
+
+public User() {
+}
+
+public User(int id, String name) {
+this.id = id;
+this.name = name;
+}
+
+public int getId() {
+return id;
+}
+
+public String getName() {
+return name;
+}
+
+public void setId(int id) {
+this.id = id;
+}
+
+public void setName(String name) {
+this.name = name;
+}
+}
+
+
+
+
+
+
+
+Package com.sbMockitoprj.repository.UserRepository
+
+package com.sbMockitoprj.repository;
+
+import com.sbMockitoprj.model.User;
+
+public interface UserRepository {
+    User findById(int id);
+}
+
+
+package com.sbMockitoprj.service
+class UserService
+
+package com.sbMockitoprj.service;
+
+import org.springframework.stereotype.Service;
+
+import com.sbMockitoprj.model.User;
+import com.sbMockitoprj.repository.UserRepository;
+
+@Service
+public class UserService {
+
+    private final UserRepository userRepository;
+
+    // Constructor injection
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    public String getUserName(int id) {
+        User user = userRepository.findById(id);
+        return (user != null) ? user.getName() : "Unknown";
+    }
+}
+
+
+
+
+package com.sbMockitoprj.service in src/test/java
+class UserServiceTest
+
+
+package com.sbMockitoprj.service;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.*;
+
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import com.sbMockitoprj.model.User;
+import com.sbMockitoprj.repository.UserRepository;
+
+@ExtendWith(MockitoExtension.class)
+public class UserServiceTest {
+
+    @Mock
+    private UserRepository userRepository; // mocked dependency
+
+    @InjectMocks
+    private UserService userService; // injects mock into service
+
+    @Test
+    public void testGetUserName_UserFound() {
+        // Arrange
+        when(userRepository.findById(1)).thenReturn(new User(1, "Alice"));
+
+        // Act
+        String result = userService.getUserName(1);
+
+        // Assert
+        assertEquals("Alice", result);
+    }
+
+    @Test
+    public void testGetUserName_UserNotFound() {
+        when(userRepository.findById(2)).thenReturn(null);
+
+        String result = userService.getUserName(2);
+
+        assertEquals("Unknown", result);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

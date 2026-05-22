@@ -1,0 +1,318 @@
+use mydb;
+
+CREATE TABLE EmpTbl (
+    Id SERIAL PRIMARY KEY,
+    Name VARCHAR(100),
+    Department VARCHAR(100)
+);
+
+
+
+
+INSERT INTO EmpTbl (Name, Department) VALUES ('Alice', 'IT');
+INSERT INTO EmpTbl (Name, Department) VALUES ('Bob', 'HR');
+INSERT INTO EmpTbl (Name, Department) VALUES ('Charlie', 'Finance');
+INSERT INTO EmpTbl (Name, Department) VALUES ('Diana', 'IT');
+INSERT INTO EmpTbl (Name, Department) VALUES ('Edward', 'Sales');
+INSERT INTO EmpTbl (Name, Department) VALUES ('Fiona', 'HR');
+INSERT INTO EmpTbl (Name, Department) VALUES ('George', 'Finance');
+INSERT INTO EmpTbl (Name, Department) VALUES ('Hannah', 'Sales');
+INSERT INTO EmpTbl (Name, Department) VALUES ('Ian', 'IT');
+INSERT INTO EmpTbl (Name, Department) VALUES ('Jenny', 'Marketing');
+
+
+commit;
+
+
+
+Spring Starter Project
+EmpService
+com.sbprj
+
+Artifact: EmpService
+Dependencies:
+Spring Web
+Spring Data JPA
+MySql Driver
+
+
+
+
+spring.application.name=EmpService
+spring.datasource.url=jdbc:mysql://localhost:3306/mydb
+spring.datasource.username=root
+spring.datasource.password=root
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.MySQLDialect
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+server.port=8080
+
+
+
+
+package com.sbprj.model;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "emptbl")
+public class EmpTbl {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private int id;
+
+	private String name;
+	private String department;
+
+	// Constructors
+	public EmpTbl() {
+	}
+
+	public EmpTbl(String name, String department) {
+		this.name = name;
+		this.department = department;
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getDepartment() {
+		return department;
+	}
+
+	public void setDepartment(String department) {
+		this.department = department;
+	}
+
+	// Getters and Setters
+	// ...
+}
+
+
+
+
+
+package com.sbprj.repository;
+
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.sbprj.model.EmpTbl;
+
+public interface EmpRepository extends JpaRepository<EmpTbl, Integer> {
+}
+
+
+
+
+
+
+package com.sbprj.controller;
+
+
+import com.sbprj.model.EmpTbl;
+import com.sbprj.repository.EmpRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Optional;
+
+@CrossOrigin(origins = "http://localhost:3000")
+@RestController
+@RequestMapping("/api/employees")
+public class EmpController {
+
+    @Autowired
+    private EmpRepository empRepository;
+
+    @GetMapping
+    public List<EmpTbl> getAll() {
+        return empRepository.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public EmpTbl getById(@PathVariable int id) {
+        return empRepository.findById(id).orElse(null);
+    }
+
+    @PostMapping
+    public EmpTbl create(@RequestBody EmpTbl emp) {
+        return empRepository.save(emp);
+    }
+
+    @PutMapping("/{id}")
+    public EmpTbl update(@PathVariable int id, @RequestBody EmpTbl updatedEmp) {
+        Optional<EmpTbl> optionalEmp = empRepository.findById(id);
+        if (optionalEmp.isPresent()) {
+            EmpTbl emp = optionalEmp.get();
+            emp.setName(updatedEmp.getName());
+            emp.setDepartment(updatedEmp.getDepartment());
+            return empRepository.save(emp);
+        }
+        return null;
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable int id) {
+        empRepository.deleteById(id);
+    }
+}
+
+
+
+
+
+http://localhost:8080/api/employees
+
+
+
+App.js:
+
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+
+function App() {
+  const [emps, setEmps] = useState([]);
+  const [form, setForm] = useState({ id: '', name: '', department: '' });
+  const [editingId, setEditingId] = useState(null);
+  const [searchId, setSearchId] = useState('');
+  const [foundEmp, setFoundEmp] = useState(null);
+
+  const baseURL = "http://localhost:8080/api/employees";
+
+  const loadEmps = async () => {
+    const res = await axios.get(baseURL);
+    setEmps(res.data);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (editingId) {
+      await axios.put(`${baseURL}/${editingId}`, form);
+      setEditingId(null);
+    } else {
+      await axios.post(baseURL, form);
+    }
+    setForm({ id: '', name: '', department: '' });
+    loadEmps();
+  };
+
+  const handleEdit = (emp) => {
+    setForm({ name: emp.name, department: emp.department });
+    setEditingId(emp.id);
+  };
+
+  const handleDelete = async (id) => {
+    await axios.delete(`${baseURL}/${id}`);
+    loadEmps();
+  };
+
+  const handleSearch = async () => {
+    try {
+      const res = await axios.get(`${baseURL}/${searchId}`);
+      setFoundEmp(res.data);
+    } catch (error) {
+      setFoundEmp(null);
+      alert("Employee not found!");
+    }
+  };
+
+  useEffect(() => {
+    loadEmps();
+  }, []);
+
+  return (
+    <div className="App" style={{ padding: '20px', fontFamily: 'Arial' }}>
+      <h2>Employee Management</h2>
+
+      {/* Add / Edit Employee Form */}
+      <form onSubmit={handleSubmit} style={{ marginBottom: '20px' }}>
+        <input
+          placeholder="Name"
+          value={form.name}
+          onChange={e => setForm({ ...form, name: e.target.value })}
+          required
+        />
+        <input
+          placeholder="Department"
+          value={form.department}
+          onChange={e => setForm({ ...form, department: e.target.value })}
+          required
+        />
+        <button type="submit">{editingId ? "Update" : "Add"} Employee</button>
+      </form>
+
+      {/* Search by ID */}
+      <div style={{ marginBottom: '20px' }}>
+        <input
+          type="number"
+          placeholder="Enter ID to search"
+          value={searchId}
+          onChange={e => setSearchId(e.target.value)}
+        />
+        <button onClick={handleSearch}>Get By ID</button>
+        {foundEmp && (
+          <div>
+            <strong>Found:</strong> {foundEmp.id}. {foundEmp.name} ({foundEmp.department})
+          </div>
+        )}
+      </div>
+
+      {/* Table for Employees */}
+      <table border="1" cellPadding="10" cellSpacing="0">
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Department</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {emps.map(emp => (
+            <tr key={emp.id}>
+              <td>{emp.id}</td>
+              <td>{emp.name}</td>
+              <td>{emp.department}</td>
+              <td>
+                <button onClick={() => handleEdit(emp)}>Edit</button>
+                <button onClick={() => handleDelete(emp.id)} style={{ marginLeft: '5px' }}>Delete</button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export default App;
+
+
+
+
+
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+
+

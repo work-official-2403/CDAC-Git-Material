@@ -1,0 +1,106 @@
+Step 1: Create Spring Boot Project in Eclipse
+1. Open Eclipse
+2. Go to File → New → Spring Starter Project
+3. Enter the following:
+Name: SBHW
+Type: Maven
+Group: SBHWGr
+Artifact: SBHW
+Description: SB HW
+Package: SBHWGr.SBHW
+Packaging: Jar
+Java Version: 17 or higher
+Dependencies: Select only ✅ Spring Web
+4. Click Finish
+Eclipse will create and build the project.
+
+
+
+
+
+HelloController.java
+
+package SBHWGr.SBHW;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HelloController {
+
+    @GetMapping("/")
+    public String sayHello() {
+        return "Hello World from Spring Boot 3!";
+    }
+}
+
+
+
+
+
+Updated HelloController:
+
+
+package SBHWGr.SBHW;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HelloController {
+	
+	 	@GetMapping("/")
+	    public String sayHello() {
+	        return "Hello World from Spring Boot 4!";
+	    }
+	 	@GetMapping("/emp")
+	    public Emp getAnEmp() {
+	        return new Emp(101,"John");
+	    }
+}
+
+
+
+
+Emp:
+
+package SBHWGr.SBHW;
+
+public class Emp {
+	int ecode;
+	String ename;
+	public int getEcode() {
+		return ecode;
+	}
+	public void setEcode(int ecode) {
+		this.ecode = ecode;
+	}
+	public String getEname() {
+		return ename;
+	}
+	public void setEname(String ename) {
+		this.ename = ename;
+	}
+	public Emp(int ecode, String ename) {
+		this.ecode = ecode;
+		this.ename = ename;
+	}
+	public Emp() {}
+//	@Override
+//	public String toString() {
+//		return "Emp [ecode=" + ecode + ", ename=" + ename + "]";
+//	}
+//	
+
+}
+
+
+
+
+
+Mvn build:
+Make the goal as :
+clean install spring-boot:run
+
+
+

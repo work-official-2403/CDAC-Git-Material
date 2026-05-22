@@ -1,0 +1,221 @@
+First.html:
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Page</title>
+    </head>
+    <body>
+        <h1>Hello World</h1>
+        Data in a Paragraph:
+        <p>This is a new Para</p>
+        This is a div:
+        <div>
+            This is a new div<strong>strong</strong>
+            <b>Bold</b><i>Italics</i>
+        </div>
+        <ul>
+            <li>Item1</li>
+            <li>Item2</li>
+        </ul>
+        <ol>
+            <li>OItem1</li>
+            <li>OItem2</li>
+        </ol>
+        <dl>
+            <dt>OItem1</dt>
+                <dd>About OTem1</dd>
+            <dt>OItem2</dt>
+                <dd>About OTem2</dd>
+        </dl>
+        <table border="1">
+            <tr>
+                <th>Name</th><th>Sal</th>
+            </tr>
+            <tr>
+                <td>John</td><td>1</td>
+            </tr>
+             <tr>
+                <td>Jane</td><td>2</td>
+            </tr>
+        </table>
+    </body>
+
+</html>
+
+
+
+
+
+
+Second.html:
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Page2</title>
+    </head>
+    <body>
+        <a href="First.html" target="_blank">First Page</a>
+        <br>
+        <img alt="nature image" src="myImg.jpg" height="100" width="100">
+        <hr>
+        <audio controls="controls">		
+            <source src="Piano.mp3" type="audio/mp3">	
+        </audio>
+        <video height="200" width="200" src="myVideo.mp4" autoplay controls ></video>
+
+    </body>
+
+</html>
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Page2</title>
+    </head>
+    <body>
+        <a href="First.html" target="_blank">First Page</a>
+        <br>
+        <img alt="nature image" src="myImg.jpg" height="100" width="100">
+        <hr>
+        <audio controls="controls">		
+            <source src="Piano.mp3" type="audio/mp3">	
+        </audio>
+        <video height="50" width="50" src="myVideo.mp4"  controls ></video>
+        <hr>
+        <progress value="22" max="100"></progress><br>
+        <meter value="2" min="0" max="10">2 out of 10</meter><br>
+        <meter value="0.6">60%</meter> 
+
+    </body>
+
+</html>
+
+
+
+
+
+
+
+Third.html
+<html>
+	<head>
+		<title>	Table Eg </title>
+	</head>
+	<body>
+		<h1> Table Eg </h1>
+		<table border="1" cellspacing="20" cellpadding="20">
+			<tr>
+				<th>Name</th><th>PhNO</th><th>Skills</th>
+			</tr>
+			<tr>
+				<td>A</td><td>1</td><td>C++</td>
+			</tr>
+			<tr>
+				<td>B</td><td>2</td><td>Java</td>
+			</tr>
+			<tr>
+				<td>C</td><td>3</td><td>HTML5</td>
+			</tr>
+		</table>
+	</body>
+</html>
+
+
+
+F4.html
+
+<!DOCTYPE html>
+<html>
+   <body>
+      <form action="First.html">	
+	<input type="number">for spinboxes<br/>
+	<input type="range">for sliders<br/>
+	<input type="color">for color pickers<br/>
+	<input type="tel">for telephone numbers<br/>
+	<input type="url">for web addresses<br/>
+	<input type="email">for email addresses<br/>
+	<input type="date">for calendar date pickers<br/>
+	<input type="month">for months<br/>
+	<input type="week">for weeks<br/>
+	<input type="time">for timestamps<br/>
+	<input type="datetime">for precise, absolute date+time stamps<br/>
+	<input type="datetime-local">for local dates and times<br/>
+	<input type="password"> for password char display<br/>
+	<input type="Submit" value="Submit">
+     </form>
+   </body>
+</html>
+
+
+
+
+F4.html:
+
+<!DOCTYPE html>
+<html>
+   <body>
+      <form action="First.html">
+        <input type="text" pattern="[0-9]*">Enter any valid char	<br>
+	<input type="number" min="10" max="100" step="5">for spinboxes<br/>
+	<input type="range">for sliders<br/>
+	<input type="color">for color pickers<br/>
+	<input type="tel">for US based telephone numbers<br/>
+	<input type="url" placeholder="URL of Company">for web addresses<br/>
+	<input type="email" required>for email addresses<br/>
+	<input type="date">for calendar date pickers<br/>
+	<input type="month">for months<br/>
+	<input type="week">for weeks<br/>
+	<input type="time">for timestamps<br/>
+	<input type="datetime">for precise, absolute date+time stamps<br/>
+	<input type="datetime-local">for local dates and times<br/>
+	<input type="password"> for password char display<br/>
+	<input type="Submit" value="Submit">
+     </form>
+   </body>
+</html>
+
+
+
+
+h5.html:
+
+<!DOCTYPE html><html><body>
+<h3>Contact Form</h3>
+<div>
+  <form action="ab.html">
+	<table>
+	  <tr>
+   		<td><label for="fname">First Name</label></td>
+    		<td><input type="text" id="fname" name="firstname" placeholder="Your name.."></td>
+	 </tr>
+	  <tr>
+		<td><label for="lname">Last Name</label></td>
+    		<td><input type="text" id="lname" name="lastname" placeholder="Your last name.."></td>
+	  </tr>
+	  <tr>
+		<td><label for="country">Country</label></td>
+    		<td><select id="country" name="country">
+      			<option value="ind">India</option>
+      			<option value="australia">Australia</option>
+     			<option value="canada">Canada</option>
+      			<option value="usa">USA</option>
+    		</select></td>
+	</tr>
+	<tr>
+		<td><label for="subject">Subject to be choosen</label></td>
+		<td><textarea id="subject" name="subject" placeholder="Write something.."></textarea></td>
+	 </tr>
+	 <tr>
+    		<td><input type="submit" value="Submit"></td>
+	 </tr>
+	</table>
+  </form>
+</div></body></html>
+
+
+

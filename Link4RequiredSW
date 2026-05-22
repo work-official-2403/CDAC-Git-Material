@@ -1,0 +1,53 @@
+https://www.eclipse.org/downloads/packages/release/2026-03/r
+https://www.eclipse.org/downloads/download.php?file=/oomph/epp/2026-03/R/eclipse-inst-jre-win64.exe&mirror_id=1287
+
+
+JDK 21
+https://www.oracle.com/europe/java/technologies/downloads/#jdk21-windows
+
+Eclipse EE
+https://www.eclipse.org/downloads/packages/release/2026-03/r
+https://www.eclipse.org/downloads/download.php?file=/oomph/epp/2026-03/R/eclipse-inst-jre-win64.exe&mirror_id=1287
+
+MySQL 8
+https://dev.mysql.com/downloads/installer/
+
+Postman
+https://www.postman.com/downloads/
+
+
+NodeJS
+https://nodejs.org/en/download
+
+VS Code
+https://code.visualstudio.com/download
+
+
+
+
+Install React:
+
+Install nodeJs
+Install VS Code
+
+Open VS code
+Open terminal
+type:
+node -v
+
+Install CRA:
+
+npm install -g create-react-app
+
+
+
+Install Git
+
+https://git-scm.com/install/windows
+
+
+Create an account in Github:
+
+https://github.com/
+
+

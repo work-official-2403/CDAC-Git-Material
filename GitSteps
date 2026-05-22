@@ -1,0 +1,76 @@
+Git hub repository:
+
+https://github.com/monicag-gupta/CDAC_Repo/tree/main
+
+The github repo:
+
+https://github.com/monicag-gupta/CDAC_Repo.git
+
+
+
+Commands of Git:
+
+git clone https://github.com/monicag-gupta/CDAC_Repo.git
+
+This creates a folder named CDAC_Repo
+with all the files of the repo
+plus it is connected to the online repo
+
+
+Go to the folder:
+cd CDAC_Repo
+
+
+Start working with the folder
+Add a file
+Modify a file
+...
+
+
+Hello.txt
+Hello
+
+First.py
+print("Hello World")
+print("line2")
+
+Second.py
+print("World of Python")
+
+
+save your work
+
+Now go to terminal
+
+(check you are working in the repo folder)
+
+Add the files in the stash area
+git add .
+
+
+commit the files:
+
+git commit -m "Files updated"
+
+It may ask for configuration:
+
+git config --global user.email "you@example.com"
+git config --global user.name "Your Name"
+
+
+Now commit 
+git commit -m "Files updated"
+
+
+Now push the updated content to the online Repo
+
+git push 
+
+All developer in the team say, have pushed to the repo
+Now to remain updated, pull the repo in your folder
+
+git pull
+
+
+
+
